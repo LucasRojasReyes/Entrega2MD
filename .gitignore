@@ -1,0 +1,39 @@
+# ── Python ────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# ── Entornos virtuales ────────────────────────────────────────────────────
+venv/
+env/
+ENV/
+.venv/
+
+# ── Distribución / build ──────────────────────────────────────────────────
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# ── Caches y temporales ───────────────────────────────────────────────────
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.log
+*.tmp
+
+# ── Editor / IDE ──────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# ── Archivos generados para entrega (los PDFs sí se entregan, pero locales no) ─
+_preview/
+*.lock
