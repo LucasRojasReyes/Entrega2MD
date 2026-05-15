@@ -17,7 +17,8 @@ Arquitectura en capas + Cliente-Servidor · Flask · Python 3.10+
 
 ```bash
 # 1. Clonar el repositorio y entrar a la carpeta del proyecto
-cd logistica_ultima_milla
+git clone https://github.com/LucasRojasReyes/Entrega2MD.git
+cd Entrega2MD
 
 # 2. (Opcional) Crear entorno virtual
 python -m venv venv
