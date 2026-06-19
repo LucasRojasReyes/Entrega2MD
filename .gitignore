@@ -37,3 +37,6 @@ Thumbs.db
 # ── Archivos generados para entrega (los PDFs sí se entregan, pero locales no) ─
 _preview/
 *.lock
+
+# ── Base de datos local (SQLite) ─────────────────────────────────────────
+pedidos.db

@@ -1,3 +1,5 @@
+import json
+import urllib.request
 from flask import Blueprint, request, jsonify
 
 pedido_bp = Blueprint("pedidos", __name__)
@@ -62,11 +64,23 @@ def asignar_pedido(pedido_id):
 
         # CU4: notificar al cliente tras la asignación (event-driven, asíncrono)
         pedido_data = _pedido_service.obtener_pedido(pedido_id, "administrador")
-        contacto = (
-            pedido_data["destinatario"].get("email")
-            or pedido_data["destinatario"]["telefono"]
-        )
-        _notificacion_service.notificar_cliente(pedido_id, contacto, resultado["estado"])
+        email_cliente = pedido_data["destinatario"].get("email")
+        
+        # Enviar petición HTTP POST al servicio de notificaciones
+        try:
+            url = "http://localhost:5001/notificar"
+            data = json.dumps({
+                "evento": "PEDIDO_ASIGNADO",
+                "payload": {
+                    "pedido_id": pedido_id,
+                    "email_cliente": email_cliente,
+                    "estado": resultado["estado"]
+                }
+            }).encode('utf-8')
+            req = urllib.request.Request(url, data=data, headers={'Content-Type': 'application/json'}, method='POST')
+            urllib.request.urlopen(req, timeout=2)
+        except Exception as e:
+            print(f"[Log] Error enviando evento a notificaciones: {e}")
 
         return jsonify(resultado), 200
     except PermissionError as e:

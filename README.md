@@ -1,4 +1,4 @@
-# Logística Última Milla — Servicio REST (Entregable 2)
+# Logística Última Milla — Servicio REST (Entregable 3)
 
 Servicio web REST para la empresa de logística de última milla del Entregable 1.  
 Arquitectura en capas + Cliente-Servidor · Flask · Python 3.10+
@@ -28,8 +28,12 @@ venv\Scripts\activate        # Windows
 # 3. Instalar dependencias
 pip install -r requirements.txt
 
-# 4. Levantar el servicio
+# 4. Levantar los microservicios (en terminales separados)
+# Terminal 1: Servicio Principal
 python app.py
+
+# Terminal 2: Servicio de Notificaciones (Worker)
+python servicio_notificaciones.py
 ```
 
 El servidor queda disponible en `http://localhost:5000`.
@@ -164,9 +168,28 @@ logistica_ultima_milla/
 │   ├── pedidos/           # Aggregate Root Pedido, ValidacionFacade, Value Objects
 │   ├── operaciones/       # Repartidor, ServicioAsignacion
 │   └── notificaciones/    # INotificador, EmailAdapter, SMSAdapter
-├── infraestructura/       # Patrón Repository — dict en memoria
-├── app.py                 # Entry point — ensamble de dependencias y rutas
+├── infraestructura/       # Repositorios y cola de mensajes
+├── app.py                 # Servicio principal (Puerto 5000)
+├── servicio_notificaciones.py  # Servicio de notificaciones (Puerto 5001)
 └── requirements.txt
+
+---
+
+## Decisiones Tecnológicas (Entregable 3)
+
+Este proyecto implementa las siguientes tecnologías para su integración y arquitectura:
+
+1. **Microservicios y Comunicación Sincrónica (REST HTTP)**:
+   - El sistema se dividió en dos procesos separados (`app.py` y `servicio_notificaciones.py`).
+   - *Evidencia en código:* En `presentacion/pedido_controller.py` (líneas 68-80 aprox.), el endpoint `asignar_pedido` realiza una petición HTTP POST vía `urllib.request` apuntando a `http://localhost:5001/notificar`.
+
+2. **Integración Asíncrona (Cola y Background Worker)**:
+   - Se utiliza una cola en memoria con mecanismo de reintentos y Dead Letter Queue (DLQ) para el envío de notificaciones de forma resiliente.
+   - *Evidencia en código:* La clase `ColaNotificaciones` en `infraestructura/cola_notificaciones.py` y el consumidor `worker_notificaciones()` en `servicio_notificaciones.py`.
+
+3. **Persistencia (SQLite)**:
+   - Se migró de almacenamiento en memoria a persistencia local.
+   - *Evidencia en código:* `PedidoRepositorySQLite` en `infraestructura/pedido_repository.py`.
 ```
 
 ---

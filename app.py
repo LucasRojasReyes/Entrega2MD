@@ -9,7 +9,7 @@ Regla de dependencias:
 from flask import Flask, jsonify
 
 # Infraestructura
-from infraestructura.pedido_repository import PedidoRepositoryMemoria
+from infraestructura.pedido_repository import PedidoRepositorySQLite
 from infraestructura.repartidor_repository import RepartidorRepositoryMemoria
 
 # Dominio
@@ -31,8 +31,8 @@ from presentacion.operaciones_controller import operaciones_bp, init_operaciones
 def create_app() -> Flask:
     app = Flask(__name__)
 
-    # ── Infraestructura: repositorios en memoria ─────────────────────────────
-    repo_pedidos = PedidoRepositoryMemoria()
+    # ── Infraestructura: repositorios ─────────────────────────────
+    repo_pedidos = PedidoRepositorySQLite()
     repo_repartidores = RepartidorRepositoryMemoria()
 
     # ── Dominio: objetos sin estado de infraestructura ───────────────────────
